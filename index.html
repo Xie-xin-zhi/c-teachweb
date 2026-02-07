@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>算法&数据结构 演示导航</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // Tailwind 赛博朋克主题配置
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyberPink: '#ff2a6d',
+                        cyberCyan: '#05d9e8',
+                        cyberPurple: '#d300c5',
+                        cyberBlack: '#0d0221',
+                        cyberGray: '#1a1736',
+                        cyberNeon: '#79ffe1',
+                    },
+                    fontFamily: {
+                        cyber: ['Orbitron', 'sans-serif', 'system-ui'],
+                    },
+                    boxShadow: {
+                        'neon-pink': '0 0 5px #ff2a6d, 0 0 20px rgba(255, 42, 109, 0.3)',
+                        'neon-cyan': '0 0 5px #05d9e8, 0 0 20px rgba(5, 217, 232, 0.3)',
+                        'neon-purple': '0 0 5px #d300c5, 0 0 20px rgba(211, 0, 197, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* 赛博朋克卡片样式 */
+            .cyber-card {
+                @apply bg-cyberGray rounded-lg border border-cyberCyan/30 hover:border-cyberPink transition-all duration-300 
+                       shadow-neon-cyan hover:shadow-neon-pink relative overflow-hidden;
+            }
+            /* 卡片渐变光效 */
+            .cyber-card::before {
+                content: '';
+                @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyberCyan via-cyberPurple to-cyberPink;
+            }
+            /* 分类标题样式 */
+            .cyber-title {
+                @apply text-2xl font-cyber font-bold text-cyberNeon mb-6 flex items-center gap-3 
+                       relative after:content-[''] after:absolute after:bottom-0 after:left-0 
+                       after:w-20 after:h-0.5 after:bg-gradient-to-r after:from-cyberCyan after:to-cyberPink;
+            }
+            /* 链接样式 */
+            .cyber-link {
+                @apply block p-5 hover:bg-cyberBlack/50 transition-colors duration-200 relative z-10;
+            }
+            /* 图标容器 */
+            .cyber-icon {
+                @apply w-12 h-12 rounded-full bg-cyberBlack/80 flex items-center justify-center 
+                       text-cyberCyan border border-cyberCyan/40 hover:text-cyberPink hover:border-cyberPink/40 
+                       transition-all duration-300;
+            }
+            /* 赛博朋克背景网格 */
+            .cyber-bg {
+                background-image: 
+                    linear-gradient(rgba(26, 23, 54, 0.8) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(26, 23, 54, 0.8) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+            /* 文字霓虹效果 */
+            .text-neon {
+                text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+            }
+        }
+    </style>
+    <!-- 引入赛博朋克风格字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-cyberBlack cyber-bg min-h-screen py-8 px-4 md:px-8 lg:px-16 text-white">
+    <div class="max-w-6xl mx-auto">
+        <!-- 页面标题 -->
+        <header class="mb-12 text-center relative">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-cyber font-bold text-cyberNeon text-neon mb-4">
+                <span class="text-cyberPink">DATA_STRUCT</span> & <span class="text-cyberPink">ALGORITHM</span>_NAV
+            </h1>
+            <p class="text-cyberCyan/80 text-lg font-cyber tracking-wider">
+                // 点击知识点卡片跳转至演示页面 //
+            </p>
+            <!-- 赛博朋克装饰线 -->
+            <div class="mt-4 flex items-center justify-center gap-4">
+                <div class="h-0.5 w-20 bg-gradient-to-r from-transparent to-cyberPink"></div>
+                <div class="w-2 h-2 rounded-full bg-cyberPink animate-pulse"></div>
+                <div class="h-0.5 w-20 bg-gradient-to-l from-transparent to-cyberCyan"></div>
+            </div>
+        </header>
+
+        <!-- 算法&数据结构知识点分类列表 -->
+        <main class="space-y-10">
+            <!-- 数据结构（新增置顶分类） -->
+            <section class="mb-10">
+                <h2 class="cyber-title">
+                    <i class="fa fa-database text-cyberPink"></i>
+                    00_数据结构
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 数组 -->
+                    <div class="cyber-card">
+                        <a href="alg/vector.html" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-th text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">数组</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 连续存储结构 O(1)访问 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 链表 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/datastruct/linked-list" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-link text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">链表</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 链式存储结构 O(1)插入 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 栈 -->
+                    <div class="cyber-card">
+                        <a href="alg/stack.html" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-stack-overflow text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">栈</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 后进先出 LIFO 结构 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 队列 -->
+                    <div class="cyber-card">
+                        <a href="alg/queue.html" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-list-ol text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">队列</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 先进先出 FIFO 结构 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 树 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/datastruct/tree" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-tree text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">树</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 层次化存储结构 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 哈希表 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/datastruct/hash-table" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-hashtag text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">哈希表</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 键值对映射 O(1)查找 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 图 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/datastruct/graph" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-share-alt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">图</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 顶点-边网状结构 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 堆 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/datastruct/heap" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-sort-amount-desc text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">堆</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 完全二叉树优先队列 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 字符串 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/datastruct/string" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-font text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">字符串</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 字符序列处理 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 排序算法 -->
+            <section class="mb-10">
+                <h2 class="cyber-title">
+                    <i class="fa fa-sort-amount-asc text-cyberPink"></i>
+                    01_排序算法
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 冒泡排序 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/bubble-sort" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-exchange text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">冒泡排序</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 基础交换排序 O(n²) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 选择排序 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/selection-sort" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-hand-pointer-o text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">选择排序</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 选择最值交换 O(n²) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 插入排序 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/insertion-sort" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-plus-square text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">插入排序</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 逐步插入有序序列 O(n²) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 归并排序 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/merge-sort" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-code-fork text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">归并排序</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 分治排序 O(n log n) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 快速排序 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/quick-sort" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-bolt text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">快速排序</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 高效分治排序 O(n log n) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 堆排序 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/heap-sort" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-sort-amount-desc text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">堆排序</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 堆结构排序 O(n log n) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 查找算法 -->
+            <section class="mb-10">
+                <h2 class="cyber-title">
+                    <i class="fa fa-search text-cyberPink"></i>
+                    02_查找算法
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 线性查找 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/linear-search" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-list text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">线性查找</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 顺序遍历 O(n) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 二分查找 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/binary-search" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-binoculars text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">二分查找</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 有序查找 O(log n) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 哈希查找 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/hash-search" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-hashtag text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">哈希查找</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 哈希表查找 O(1) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 树查找 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/tree-search" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-tree text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">树查找</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 二叉搜索树 O(log n) //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 图算法 -->
+            <section class="mb-10">
+                <h2 class="cyber-title">
+                    <i class="fa fa-share-alt text-cyberPink"></i>
+                    03_图算法
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- BFS -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/bfs" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-level-down text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">广度优先搜索</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// BFS 层级遍历 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- DFS -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/dfs" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-level-up text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">深度优先搜索</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// DFS 深度遍历 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 迪杰斯特拉 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/dijkstra" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-road text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">迪杰斯特拉算法</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 单源最短路径 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 弗洛伊德 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/floyd-warshall" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-exchange text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">弗洛伊德算法</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 多源最短路径 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 克鲁斯卡尔 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/kruskal" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-link text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">克鲁斯卡尔算法</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 最小生成树 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 普里姆 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/prim" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-connectdevelop text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">普里姆算法</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 最小生成树 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 动态规划 -->
+            <section class="mb-10">
+                <h2 class="cyber-title">
+                    <i class="fa fa-calculator text-cyberPink"></i>
+                    04_动态规划
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 0-1背包 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/knapsack" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-suitcase text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">0-1背包问题</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 经典DP问题 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- LCS -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/lcs" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-random text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">最长公共子序列</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// LCS 序列匹配 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- LIS -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/lis" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-line-chart text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">最长递增子序列</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// LIS 序列优化 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 矩阵链乘法 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/matrix-chain" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-table text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">矩阵链乘法</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 优化计算顺序 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 贪心算法 -->
+            <section class="mb-10">
+                <h2 class="cyber-title">
+                    <i class="fa fa-trophy text-cyberPink"></i>
+                    05_贪心算法
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 活动选择 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/activity-selection" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-calendar-check-o text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">活动选择问题</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 最优调度策略 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 哈夫曼编码 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/huffman" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-compress text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">哈夫曼编码</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 数据压缩算法 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 分数背包 -->
+                    <div class="cyber-card">
+                        <a href="https://example.com/algorithms/fractional-knapsack" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-cutlery text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">分数背包问题</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 贪心策略求解 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 算法小游戏 -->
+            <section class="mb-10">
+                <h2 class="cyber-title">
+                    <i class="fa fa-trophy text-cyberPink"></i>
+                    06_算法小游戏
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 活动选择 -->
+                    <div class="cyber-card">
+                        <a href="game/szq.html" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-calendar-check-o text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">井字棋</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 博弈论 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 井字棋2 -->
+                    <div class="cyber-card">
+                        <a href="game/j.html" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-compress text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">井字棋2</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 博弈论 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <!-- 五子棋 -->
+                    <div class="cyber-card">
+                        <a href="game/five.html" target="_blank" class="cyber-link">
+                            <div class="flex items-center gap-4">
+                                <div class="cyber-icon">
+                                    <i class="fa fa-compress text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-cyber font-semibold text-cyberNeon text-lg">五子棋//人机对战</h3>
+                                    <p class="text-cyberCyan/70 text-sm mt-1 font-mono">// 博弈论 //</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="mt-16 text-center text-cyberCyan/60 font-cyber">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <div class="w-3 h-3 rounded-full bg-cyberPink animate-pulse"></div>
+                <div class="w-3 h-3 rounded-full bg-cyberCyan animate-pulse delay-100"></div>
+                <div class="w-3 h-3 rounded-full bg-cyberPurple animate-pulse delay-200"></div>
+            </div>
+            <p class="text-sm tracking-wider">// GEMINI & 海元 © 2025 // bigbigli算法演示 //</p>
+            <p class="text-xs mt-2 text-cyberCyan/40">// 点击卡片跳转至对应知识点演示页面 //</p>
+        </footer>
+    </div>
+
+    <!-- 页面加载动画 -->
+    <script>
+        // 赛博朋克风格加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.cyber-card');
+            // 初始状态
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            // 逐个显示卡片
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 80 * index);
+            });
+
+            // 添加鼠标悬浮音效（可选）
+            const links = document.querySelectorAll('.cyber-link');
+            links.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    // 可添加赛博朋克风格音效
+                    // const beep = new Audio('cyber-beep.mp3');
+                    // beep.volume = 0.2;
+                    // beep.play();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
